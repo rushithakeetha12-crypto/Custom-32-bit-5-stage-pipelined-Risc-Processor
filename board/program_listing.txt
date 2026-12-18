@@ -1,0 +1,15 @@
+4C40000A // mov r1,10  (counter)
+4C800000 // mov r2,0   (sum)
+00884000 // loop: add r2,r2,r1
+0C440001 // sub r1,r1,#1
+28040000 // cmp r1,r0
+8FFFFFFD // bgt loop
+4CC00000 // mov r3,0
+7C8C0000 // st r2,0[r3]   mem[0]=55
+750C0000 // ld r4,0[r3]   r4=55
+01510000 // add r5,r4,r4  (load-use stall) r5=110
+98000003 // call +3 -> func, r15=return address
+4D800006 // after return: mov r6,6
+90000000 // halt: b 0 (loops here)
+05D40001 // func: add r7,r5,#1  r7=111
+A0000000 // ret

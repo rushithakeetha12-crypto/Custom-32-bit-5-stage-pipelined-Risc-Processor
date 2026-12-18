@@ -1,0 +1,18 @@
+4C40000A
+2C04000A // E=1
+04840001 // flags unchanged
+0CC80005
+80000003 // beq +3 -> 7 (taken, old flags)
+4E400001 // WRONG
+4E400002 // WRONG
+2C040003 // GT=1 E=0
+4D000004
+80000003 // not taken
+88000003 // bgt -> 13 taken
+4E400003 // WRONG
+4E400004 // WRONG
+4D400005
+2C17FFFF // signed: 5 > -1
+88000002 // bgt +2 -> 17
+4E400005 // WRONG
+4D800006

@@ -1,0 +1,10 @@
+4C400006   // Load immediate value 6 into register R1
+
+4C800003   // Load immediate value 3 into register R2
+
+30C48000   // AND operation: R3 = R1 & R2 (bitwise AND)
+
+39048000   // OR operation: R4 = R1 | R2 (bitwise OR)
+
+41404000   // NOT operation: R5 = ~R1 (bitwise complement)
+68000000

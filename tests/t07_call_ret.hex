@@ -1,0 +1,20 @@
+4C400001
+98000005 // call +5 -> 6, r15=8
+04C80001 // runs after return
+90000005 // b +5 -> 8
+4E400001 // never
+4E400002 // never
+0484000A // function: r2=11
+A0000000 // ret -> r15 (=8)
+4D000004
+4FC00034 // r15 = idx 13
+A0000000 // ret fed by mov r15 (EX/MEM fwd)
+4D800042 // skipped
+4D800043 // skipped
+4D400005 // ret target
+98000003 // call +3 -> 17, r15=60
+4DC00007 // after return
+90000003 // b +3 -> 19
+A0000000 // ret straight after call (RF bypass of link)
+4E800001 // never
+4E000008

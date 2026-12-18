@@ -1,0 +1,14 @@
+4C400014
+4C800000
+7C480000 // mem[0]=20
+74C80000
+280C4000 // load-use stall; E=1
+80000003 // beq +3 -> 8
+4E400001 // WRONG
+4E400002 // WRONG
+4D000034 // target idx 13
+7D080008 // mem[2]=52 (store-data fwd)
+77C80008 // ld r15
+A0000000 // load-use stall into ret
+4E400003 // skipped
+4D400005

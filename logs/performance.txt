@@ -1,0 +1,20 @@
+Cycle counts (simulation; stall/flush counts per program were verified equal to the RTL's by tb_slide)
+
+1000 random full-ISA programs: 37733 executed instructions
+  single-cycle design : 37733 cycles (CPI = 1.000 by construction)
+  5-stage pipeline    : 50389 cycles (CPI = 1.335)  = instr + 4 fill + 850 load-use stalls + 2 x 3903 taken branches/calls/rets
+  -> 1.34 x the cycles of a single-cycle machine; the pipeline pays off in wall-clock time only if
+     T_single_cycle / T_pipelined_clock > 1.34.  Clock periods were NOT measured (needs Vivado timing).
+
+Directed tests (cycle of last commit, pipelined RTL; single-cycle would be the instruction count):
+  t01_alu_reg              stalls=0 flushes=0 last_commit_cycle=21
+  t02_alu_imm              stalls=0 flushes=0 last_commit_cycle=21
+  t03_raw_forwarding       stalls=0 flushes=0 last_commit_cycle=20
+  t04_load_store           stalls=3 flushes=0 last_commit_cycle=24
+  t05_cmp_branches         stalls=0 flushes=3 last_commit_cycle=30
+  t06_jump_loop            stalls=0 flushes=6 last_commit_cycle=42
+  t07_call_ret             stalls=0 flushes=7 last_commit_cycle=33
+  t08_dependent_chain      stalls=0 flushes=0 last_commit_cycle=16
+  t09_div_by_zero          stalls=0 flushes=0 last_commit_cycle=12
+  t10_flags_persist        stalls=0 flushes=3 last_commit_cycle=23
+  t11_load_branch_hazards  stalls=2 flushes=2 last_commit_cycle=21

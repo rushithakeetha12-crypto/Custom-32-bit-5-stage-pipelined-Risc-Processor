@@ -1,0 +1,11 @@
+4C400008   // Load immediate value 8 into register R1
+
+54840001   // LSL operation: R2 = R1 << 1 (shift left by 1 → 16)
+
+54C40002   // LSL operation: R3 = R1 << 2 (shift left by 2 → 32)
+
+5D040001   // LSR operation: R4 = R1 >> 1 (shift right by 1 → 4)
+
+5D440002   // LSR operation: R5 = R1 >> 2 (shift right by 2 → 2)
+65840001
+68000000   // HALT instruction (stop execution)

@@ -1,0 +1,18 @@
+4C40004D
+4C800000
+7C480000 // st r1,0[r2] (data fwd)
+74C80000 // ld r3,0[r2]
+010CC000 // load-use stall -> 154
+75480000
+68000000 // nop
+01944000 // d2 no stall
+05C80008 // r7=8
+7D1C0004 // st r4,4[r7] -> mem[3]
+761C0004 // ld r8,4[r7]
+7E080010 // st r8,16[r2]: store-data load-use stall -> mem[4]
+4E400004
+76A40000 // ld r10 = mem[1] = 0
+7C640000 // st r1,0[r9] -> mem[1]
+76E40000 // = 77
+772C0000 // ld r12,0[r11]: load->address stall
+7EC80028 // st r11,40[r2] -> mem[10]

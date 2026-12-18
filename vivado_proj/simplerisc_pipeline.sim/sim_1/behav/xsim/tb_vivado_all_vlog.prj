@@ -1,0 +1,23 @@
+# compile verilog/system verilog design source files
+verilog xil_defaultlib  --include "../../../../../../../../../AMDDesignTools/2025.2/Vivado/data/rsb/busdef" \
+"../../../../../rtl/ALU_Slide.v" \
+"../../../../../rtl/BranchUnit_Slide.v" \
+"../../../../../rtl/ControlUnit_Slide.v" \
+"../../../../../rtl/DataMemory_Slide.v" \
+"../../../../../rtl/EX_MEM_Reg_Slide.v" \
+"../../../../../rtl/ForwardingUnit_Slide.v" \
+"../../../../../rtl/HazardDetectionUnit_Slide.v" \
+"../../../../../rtl/ID_EX_Reg_Slide.v" \
+"../../../../../rtl/IF_ID_Reg.v" \
+"../../../../../rtl/ImmBranchTarget.v" \
+"../../../../../rtl/InstructionMemory_Slide.v" \
+"../../../../../rtl/MEM_WB_Reg_Slide.v" \
+"../../../../../rtl/PipelinedCPU_Slide.v" \
+"../../../../../rtl/RegisterFile_Slide.v" \
+"../../../../../tb/vivado/tb_vivado_all.v" \
+
+# compile glbl module
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort
