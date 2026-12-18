@@ -22,3 +22,12 @@ Thumbs.db
 
 # Editor files
 .vscode/
+
+# Vivado project-generated folders
+*.cache/
+*.runs/
+*.gen/
+*.hw/
+*.ip_user_files/
+*.sim/
+*.srcs/
